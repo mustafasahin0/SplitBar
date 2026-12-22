@@ -1,0 +1,25 @@
+# SplitBar — Ultra-Lightweight macOS Menu Bar Chrome-Style Split-Window Manager
+
+> Free, MIT open-source native macOS menu bar app written in Pure Objective-C + C.
+> Brings Chrome Split View across any 2, 3, or 4 macOS windows with live floating draggable dividers.
+
+## Key Metrics (Measured on macOS 27.3, ARM64)
+- Idle Physical Footprint (`vmmap`): 12.0 MB (0.1% RAM)
+- Peak Physical Footprint (popover open): 24.4 MB (zero Metal GPU pipeline)
+- Idle CPU: 0.0%
+- Universal Binary Size (`arm64` + `x86_64`): 400 KB (410,096 bytes)
+- Linked Libraries: 11 core Apple frameworks only (`AppKit`, `ApplicationServices`, `Carbon`, `CoreFoundation`, `CoreGraphics`, `CoreText`, `Foundation`, `QuartzCore`, `ServiceManagement`, `libobjc.A`, `libSystem.B`)
+- Third-Party Dependencies: 0
+- Permissions: Accessibility only (no Screen Recording permission required)
+
+## Core Features
+- 9 Built-In Multi-Window Layouts: 2 Columns, 2 Rows, 3 Columns, Main Left + 2, 2 + Main Right, Top + 2 Bottom, 2x2 Grid (with 2D center cross handle and Option-drag row unlinking), Main Left + 3, 4 Columns.
+- Chrome-Style Floating Dividers: Drag to resize neighboring windows together (~30 Hz Live Resize or sublayer-only Outline Preview), double-click to equalize, right-click to swap adjacent windows, magnetic snap to 50%/33%/25% (Shift disables snap).
+- Ephemeral Zero-Metal Menu Bar Popover (`Ctrl+Opt+Space`): Visual layout wireframe cards, interactive draggable mini-preview, quick ratio chips, custom presets saved in private 0600 `presets.bin`, window slot assigner with inline picker (zero NSMenu), and 8-level Undo (`Ctrl+Opt+Z`).
+- Global Shortcuts (zero-polling Carbon `RegisterEventHotKey`): `Ctrl+Opt+Space`, `Ctrl+Opt+2/3/4`, `Ctrl+Opt+Arrows`, `Ctrl+Opt+=`, `Ctrl+Opt+S`, `Ctrl+Opt+Z`, `Ctrl+Opt+Delete`.
+- URL Scheme Automation: `splitbar://open`, `splitbar://split/<layout>[?ratios=...]`, `splitbar://equalize`, `splitbar://swap`, `splitbar://undo`, `splitbar://release`.
+
+## Install
+- Homebrew: `brew install --cask mustafasahin0/tap/splitbar`
+- Direct Universal DMG: https://github.com/mustafasahin0/SplitBar/releases/latest/download/SplitBar-1.0.0-universal.dmg
+- Source Repository: https://github.com/mustafasahin0/SplitBar

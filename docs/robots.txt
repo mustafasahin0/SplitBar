@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mustafasahin0.github.io/SplitBar/sitemap.xml

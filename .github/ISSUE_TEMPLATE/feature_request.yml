@@ -1,0 +1,11 @@
+name: Feature Request
+description: Suggest an improvement while keeping SplitBar ultra-lightweight
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Feature & Use Case
+      description: Describe what workflow you'd like SplitBar to support.
+    validations:
+      required: true

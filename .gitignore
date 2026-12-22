@@ -1,0 +1,4 @@
+.DS_Store
+SplitBar.app/
+dist/
+*.o

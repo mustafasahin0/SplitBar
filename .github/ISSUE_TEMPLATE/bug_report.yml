@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a bug or unexpected window behavior in SplitBar
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and steps to reproduce.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SplitBar & macOS Version
+      placeholder: "e.g. SplitBar 1.0.0 on macOS 15.2 (Apple Silicon)"
+    validations:
+      required: true
+  - type: input
+    id: apps
+    attributes:
+      label: Affected Applications / Display Setup
+      placeholder: "e.g. Chrome + Terminal on Built-in + External 4K display"
