@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SplitBar — Ultra-Lightweight macOS Chrome-Style Split View Manager (⌃⌥Space)</title>
-  <meta name="description" content="Free, open-source native macOS menu bar split-window manager built in pure Objective-C + C. Arrange 2, 3, or 4 macOS windows with Chrome-style draggable dividers. 12.0 MB idle RAM, 0.0% idle CPU, 400 KB Universal Binary." />
+  <title>SplitBar — Ultra-Lightweight macOS Menu Bar Chrome-Style Split View (⌃⌥Space)</title>
+  <meta name="description" content="Free, open-source native macOS menu bar split-window manager built in pure Objective-C + C. Arrange 2, 3, or 4 macOS windows with Chrome-style draggable dividers, 12.0 MB idle footprint, 0.0% idle CPU, and 400 KB Universal Binary." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mustafasahin0.github.io/SplitBar/" />
   <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly documentation" />
@@ -12,10 +12,51 @@
   <meta property="og:site_name" content="SplitBar" />
   <meta property="og:url" content="https://mustafasahin0.github.io/SplitBar/" />
   <meta property="og:title" content="SplitBar — Chrome-Style Split View for Any macOS Windows" />
-  <meta property="og:description" content="Split 2, 3, or 4 windows with live draggable dividers · 12.0 MB RAM · 0.0% idle CPU · 400 KB Universal Binary · Zero dependencies." />
+  <meta property="og:description" content="Arrange 2, 3, or 4 macOS windows with live draggable dividers · 12.0 MB RAM · 0.0% idle CPU · 400 KB Universal Binary · Zero dependencies." />
   <meta property="og:image" content="https://mustafasahin0.github.io/SplitBar/preview.png" />
+  <meta property="og:image:width" content="2360" />
+  <meta property="og:image:height" content="1120" />
+  <meta property="og:image:alt" content="SplitBar macOS Chrome-style split view with draggable blue divider and menu bar popover" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SplitBar — Ultra-Lightweight macOS Split View Manager (⌃⌥Space)" />
+  <meta name="twitter:description" content="12.0 MB idle RAM · 0.0% idle CPU · 400 KB Universal Binary · Chrome-style draggable dividers · Zero dependencies · Homebrew Cask." />
+  <meta name="twitter:image" content="https://mustafasahin0.github.io/SplitBar/preview.png" />
   <link rel="icon" type="image/png" href="icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SplitBar",
+    "alternateName": "SplitBar for macOS Menu Bar",
+    "description": "Free, MIT open-source native macOS menu bar Chrome-style split-window manager engineered in pure Objective-C + C with 12.0 MB idle physical footprint, 0.0% idle CPU, live floating draggable dividers for 2, 3, or 4 windows, custom saved presets, and zero Screen Recording permission.",
+    "url": "https://mustafasahin0.github.io/SplitBar/",
+    "downloadUrl": "https://github.com/mustafasahin0/SplitBar/releases/latest/download/SplitBar-1.0.0-universal.dmg",
+    "codeRepository": "https://github.com/mustafasahin0/SplitBar",
+    "softwareVersion": "1.0.0",
+    "operatingSystem": "macOS 13.0 or later (Apple Silicon & Intel)",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Window Manager",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "fileSize": "1.6MB",
+    "image": "https://mustafasahin0.github.io/SplitBar/icon.png",
+    "screenshot": "https://mustafasahin0.github.io/SplitBar/preview.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Mustafa Sahin",
+      "url": "https://github.com/mustafasahin0"
+    },
+    "sameAs": [
+      "https://github.com/mustafasahin0/SplitBar",
+      "https://github.com/mustafasahin0/homebrew-tap"
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0b0c0f;
@@ -25,328 +66,691 @@
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f3f4f6;
       --muted: #9398a3;
-      --blue: #0a84ff;
-      --green: #30d158;
-      --amber: #ff9f0a;
       --red: #ff453a;
+      --amber: #ff9f0a;
+      --green: #30d158;
+      --blue: #0a84ff;
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: var(--sans);
       background:
-        radial-gradient(720px 380px at 50% -60px, rgba(10, 132, 255, 0.18), transparent 70%),
+        radial-gradient(640px 360px at 50% -60px, rgba(10, 132, 255, 0.16), transparent 70%),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 56px 24px 80px; }
-    .hero { text-align: center; margin-bottom: 44px; }
-    .hero img.icon { width: 92px; height: 92px; border-radius: 22px; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(2.1rem, 4vw, 3rem); letter-spacing: -0.03em; margin-bottom: 10px; }
-    .hero p.sub { color: var(--muted); max-width: 650px; margin: 0 auto 24px; font-size: 1.06rem; }
-    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; }
-    .pill {
-      font-family: var(--mono); font-size: 0.78rem; color: #dbeafe;
-      background: rgba(10, 132, 255, 0.14); border: 1px solid rgba(10, 132, 255, 0.30);
-      padding: 5px 11px; border-radius: 999px;
-    }
-    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
-      border-radius: 10px; font-weight: 600; font-size: 0.94rem; text-decoration: none;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
 
-    /* Interactive Split View Demo */
-    .demo-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; margin: 36px 0 48px;
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 88px;
     }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { text-align: center; margin-bottom: 52px; }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .pill-tag .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 610px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #ffffff; color: #0b0c0f; }
+    .btn-primary:hover { background: #e8eaee; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .meta-note { font-size: 12.5px; color: var(--muted); }
+
+    /* Interactive Demo Shell (matches ClipBar / QuietBar / BasicTimer) */
+    .demo-shell {
+      background: linear-gradient(180deg, #1b1e26 0%, #12141a 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 56px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .macos-bar {
+      height: 32px;
+      background: rgba(24, 26, 32, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      user-select: none;
+    }
+    .macos-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+    }
+    .macos-left span:not(:first-child) {
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12.5px;
+    }
+    .macos-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      font-variant-numeric: tabular-nums;
+    }
+    .menubar-sb {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: none;
+      background: rgba(10, 132, 255, 0.18);
+      color: #60aeff;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: var(--sans);
+      font-weight: 500;
+    }
+    .menubar-sb:hover { background: rgba(10, 132, 255, 0.28); }
+
     .demo-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px 0;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .seg {
-      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
     }
-    .seg.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .demo-hint { font-size: 0.82rem; color: var(--muted); font-family: var(--mono); }
+    .demo-pill-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .demo-pill-btn:hover { background: rgba(255, 255, 255, 0.11); }
+    .demo-pill-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .demo-body {
+      padding: 14px 18px 18px;
+      background:
+        radial-gradient(360px 220px at 30% 20%, rgba(10, 132, 255, 0.09), transparent 70%),
+        radial-gradient(300px 200px at 80% 70%, rgba(10, 132, 255, 0.07), transparent 65%);
+    }
     .stage {
-      position: relative; height: 360px; border-radius: 12px; overflow: hidden;
-      background: #0c0e13; border: 1px solid var(--border-strong); user-select: none;
+      position: relative;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0f15;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      user-select: none;
     }
     .pane {
-      position: absolute; background: #161922; border: 1px solid rgba(255,255,255,0.11);
-      border-radius: 9px; padding: 10px 12px; display: flex; flex-direction: column;
-      justify-content: space-between; overflow: hidden;
+      position: absolute;
+      background: rgba(30, 32, 40, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
     }
-    .pane-top { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 600; }
-    .dots { display: inline-flex; gap: 5px; margin-right: 4px; }
+    .pane-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .dots { display: inline-flex; gap: 5px; margin-right: 3px; }
     .dots span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .pane-pct { font-family: var(--mono); font-size: 0.80rem; color: var(--muted); }
+    .pane-sub {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pane-pct {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+    }
     .divider {
-      position: absolute; z-index: 10; display: flex; align-items: center; justify-content: center;
-      transition: background 0.12s ease;
+      position: absolute;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .divider.v { cursor: col-resize; }
     .divider.h { cursor: row-resize; }
     .divider .grip {
-      background: rgba(10, 132, 255, 0.72); border-radius: 99px;
+      background: rgba(10, 132, 255, 0.78);
+      border-radius: 99px;
+      box-shadow: 0 0 12px rgba(10, 132, 255, 0.45);
       transition: background 0.12s ease, transform 0.12s ease;
     }
-    .divider.v .grip { width: 4px; height: 42px; }
-    .divider.h .grip { width: 42px; height: 4px; }
-    .divider:hover .grip, .divider.dragging .grip { background: var(--blue); transform: scale(1.15); }
+    .divider.v .grip { width: 4px; height: 46px; }
+    .divider.h .grip { width: 46px; height: 4px; }
+    .divider:hover .grip, .divider.dragging .grip {
+      background: var(--blue);
+      transform: scale(1.18);
+    }
     .divider.snapped .grip { background: var(--green); }
     .drag-badge {
-      position: absolute; z-index: 20; pointer-events: none; display: none;
-      background: var(--blue); color: #fff; font-family: var(--mono); font-size: 0.76rem;
-      font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+      background: var(--blue);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
     .drag-badge.snapped { background: var(--green); }
 
-    /* Stats & Features */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 42px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 56px;
     }
-    .card h3 { font-size: 0.98rem; margin-bottom: 6px; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .feat h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .feat p { font-size: 13.5px; color: var(--muted); }
     code {
-      font-family: var(--mono); font-size: 0.84em; background: rgba(255,255,255,0.08);
-      padding: 2px 6px; border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e5e7eb;
     }
-    .preview-img {
-      width: 100%; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 42px;
+
+    .install-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 56px;
     }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 20px; border-top: 1px solid var(--border); }
-    footer a { color: var(--text); text-decoration: none; }
+    .install-box p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    pre {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: #0d0e12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: #d4d7de;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 780px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <img class="icon" src="icon.png" alt="SplitBar App Icon" />
-      <h1>SplitBar</h1>
-      <p class="sub">
-        Chrome-style Split View across any <strong>2, 3, or 4 macOS windows</strong> — with floating draggable dividers, interactive ratio control, and native Pure Objective-C + C efficiency.
-      </p>
-      <div class="pills">
-        <span class="pill">12.0 MB Idle RAM</span>
-        <span class="pill">0.0% Idle CPU</span>
-        <span class="pill">400 KB Universal Binary</span>
-        <span class="pill">Pure Objective-C + C</span>
-        <span class="pill">Zero Screen Recording</span>
+    <nav aria-label="Primary navigation">
+      <div class="brand">
+        <img src="icon.png" alt="SplitBar" width="28" height="28" />
+        <span>SplitBar</span>
       </div>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/mustafasahin0/SplitBar/releases/latest/download/SplitBar-1.0.0-universal.dmg">Download SplitBar v1.0.0 (DMG)</a>
-        <a class="btn btn-ghost" href="https://github.com/mustafasahin0/SplitBar">View Source on GitHub</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/mustafasahin0/SplitBar/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/mustafasahin0/SplitBar" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </header>
+    </nav>
 
-    <section class="demo-card">
-      <div class="demo-toolbar">
-        <div class="btn-group" id="layoutBtns">
-          <button class="seg" data-layout="2cols">2 Columns</button>
-          <button class="seg active" data-layout="3main">3 Main Left</button>
-          <button class="seg" data-layout="3cols">3 Columns</button>
-          <button class="seg" data-layout="4grid">2×2 Grid</button>
+    <main>
+      <header class="hero">
+        <img class="hero-icon" src="icon.png" alt="SplitBar macOS Icon" width="96" height="96" />
+        <div>
+          <span class="pill-tag"><span class="dot"></span> v1.0.0 · Native Objective-C + C · macOS 13+ Universal · MIT Open Source</span>
         </div>
-        <div class="btn-group">
-          <button class="seg" id="eqBtn">Equalize (=)</button>
-          <span class="demo-hint">Drag any blue divider · Double-click to equalize</span>
+        <h1>Chrome-style Split View<br/>for any macOS windows.</h1>
+        <p class="subtitle">
+          Press <code>⌃⌥Space</code> (or <code>⌃⌥2</code>/<code>3</code>/<code>4</code>) to split 2, 3, or 4 macOS windows with live draggable dividers, custom saved presets, zero SwiftUI/Electron bloat, and a <strong>12.0 MB</strong> idle footprint.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/mustafasahin0/SplitBar/releases/latest/download/SplitBar-1.0.0-universal.dmg">
+            ↓ Download SplitBar.dmg
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/mustafasahin0/SplitBar" target="_blank" rel="noopener">
+            View on GitHub
+          </a>
         </div>
-      </div>
-      <div class="stage" id="stage">
-        <div class="drag-badge" id="badge">60% │ 40%</div>
-      </div>
-    </section>
+        <p class="meta-note">Free &amp; open source · Apple Silicon &amp; Intel Universal Binary (400 KB) · Accessibility only (no Screen Recording)</p>
+      </header>
 
-    <img class="preview-img" src="preview.png" alt="SplitBar macOS preview" />
+      <section class="demo-shell" aria-label="Interactive SplitBar demo">
+        <div class="macos-bar">
+          <div class="macos-left">
+            <span></span>
+            <span>SplitBar</span>
+            <span>File</span>
+            <span>Window</span>
+          </div>
+          <div class="macos-right">
+            <button class="menubar-sb" id="bar-eq-btn" title="Click to equalize panes">◫ 60/40</button>
+            <span id="demo-clock">12:00</span>
+          </div>
+        </div>
+        <div class="demo-toolbar">
+          <div class="btn-group" id="layoutBtns">
+            <button class="demo-pill-btn" data-layout="2cols">2 Columns</button>
+            <button class="demo-pill-btn active" data-layout="3main">3 Main Left</button>
+            <button class="demo-pill-btn" data-layout="3cols">3 Columns</button>
+            <button class="demo-pill-btn" data-layout="4grid">2×2 Grid</button>
+          </div>
+          <div class="btn-group">
+            <button class="demo-pill-btn" id="eqBtn">Equal</button>
+            <span>Drag any blue divider · Double-click to equalize</span>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="stage" id="stage">
+            <div class="drag-badge" id="badge">60% │ 40%</div>
+          </div>
+        </div>
+      </section>
 
-    <section class="grid-3">
-      <div class="card">
-        <h3>Chrome-Style Draggable Dividers</h3>
-        <p>Grab the sleek divider between split windows to resize neighboring apps together in real time (~30 Hz Live Resize or sublayer-only Outline Preview).</p>
-      </div>
-      <div class="card">
-        <h3>Zero-Metal, Zero-Polling Core</h3>
-        <p>Renders strictly into CPU <code>CGBitmapContext</code> → <code>CALayer.contents</code> with Carbon <code>RegisterEventHotKey</code>. Zero Metal GPU allocations and <code>0.0%</code> idle CPU.</p>
-      </div>
-      <div class="card">
-        <h3>2, 3 &amp; 4-Window Precision</h3>
-        <p>9 layouts, magnetic 50% / 33% / 25% snap, 2×2 center cross handle, custom saved presets, 8-level Undo (<code>⌃⌥Z</code>), and <code>splitbar://</code> automation.</p>
-      </div>
-    </section>
+      <section class="stats" aria-label="Measured performance">
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--green);">12.0 MB</div>
+          <div class="stat-lbl">Idle Physical Footprint</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--blue);">0.0%</div>
+          <div class="stat-lbl">Idle CPU Usage</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">400 KB</div>
+          <div class="stat-lbl">Universal Binary</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0</div>
+          <div class="stat-lbl">Third-Party Deps</div>
+        </div>
+      </section>
+
+      <h2 id="features" class="section-title">Why SplitBar</h2>
+      <section class="features">
+        <div class="feat">
+          <h3>Chrome-Style Draggable Dividers</h3>
+          <p>Grab the slim divider pill between split windows to resize adjacent apps in sync (~30 Hz Live Resize or sublayer-only Outline Preview). Double-click to equalize, right-click to swap, and snap magnetically to <code>50%</code> / <code>33%</code> / <code>25%</code>.</p>
+        </div>
+        <div class="feat">
+          <h3>9 Layouts for 2, 3 &amp; 4 Windows</h3>
+          <p>Instant layouts for 2 Columns, 2 Rows, 3 Columns, Main Left/Right/Top + 2, 2×2 Grid (with 2D center cross handle &amp; <code>⌥</code>-drag row unlinking), Main Left + 3, and 4 Columns — plus custom saved presets right on the main menu.</p>
+        </div>
+        <div class="feat">
+          <h3>Zero-Metal, Zero-Polling Architecture</h3>
+          <p>Renders directly into CPU <code>CGBitmapContext</code> → <code>CALayer.contents</code> (bypassing macOS's ~85 MB Metal pipeline) with zero-polling Carbon <code>RegisterEventHotKey</code> shortcuts and event-driven <code>AXObserver</code> cleanup.</p>
+        </div>
+        <div class="feat">
+          <h3>Multi-Monitor, Undo &amp; URL Automation</h3>
+          <p>Works independently on any display, respects menu bar/Dock/notch, includes 8-level Undo (<code>⌃⌥Z</code>), never asks for Screen Recording permission, and supports <code>splitbar://</code> automation URLs.</p>
+        </div>
+      </section>
+
+      <h2 id="install" class="section-title">Install &amp; First Launch</h2>
+      <section class="install-box">
+        <p>Install &amp; stay up to date with <strong>Homebrew</strong>:</p>
+        <pre>brew install --cask mustafasahin0/tap/splitbar</pre>
+        <p style="margin-top:16px;">Or download the Universal DMG and drag <strong>SplitBar</strong> to <strong>Applications</strong>. Because this free open-source release is ad-hoc signed rather than notarized with Apple, approve it on first launch via <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (or right-click <strong>SplitBar.app → Open</strong>), then grant <strong>Accessibility</strong> permission when prompted.</p>
+        <p style="margin-top:16px;">Automate from Apple Shortcuts, Raycast, Alfred, or Terminal via <code>splitbar://</code> URLs:</p>
+        <pre>open "splitbar://split/2cols?ratios=65,35"   # also: open, split/3cols, split/grid, equalize, swap, undo, release</pre>
+        <p style="margin-top:16px;">Or compile from source in ~1 second (requires Xcode Command Line Tools):</p>
+        <pre>git clone https://github.com/mustafasahin0/SplitBar.git
+cd SplitBar && make install</pre>
+      </section>
+    </main>
 
     <footer>
-      MIT License · Built by <a href="https://github.com/mustafasahin0" target="_blank" rel="noopener">Mustafa Sahin</a> ·
-      <a href="https://github.com/mustafasahin0/SplitBar" target="_blank" rel="noopener">Source</a> ·
-      <a href="https://github.com/mustafasahin0/SplitBar/releases/latest" target="_blank" rel="noopener">Releases</a> ·
-      <a href="https://mustafasahin0.github.io/BasicTimer/" target="_blank" rel="noopener">BasicTimer</a> ·
-      <a href="https://mustafasahin0.github.io/ClipBar/" target="_blank" rel="noopener">ClipBar</a> ·
-      <a href="https://mustafasahin0.github.io/QuietBar/" target="_blank" rel="noopener">QuietBar</a> ·
-      <a href="https://mustafasahin0.github.io/RingBar/" target="_blank" rel="noopener">RingBar</a> ·
-      <a href="llms.txt">llms.txt</a>
+      <span>MIT License · Built by <a href="https://github.com/mustafasahin0" target="_blank" rel="noopener">Mustafa Sahin</a></span>
+      <span>
+        <a href="https://github.com/mustafasahin0/SplitBar" target="_blank" rel="noopener">Source</a> ·
+        <a href="https://github.com/mustafasahin0/SplitBar/releases/latest" target="_blank" rel="noopener">Releases</a> ·
+        <a href="https://mustafasahin0.github.io/BasicTimer/" target="_blank" rel="noopener">BasicTimer</a> ·
+        <a href="https://mustafasahin0.github.io/ClipBar/" target="_blank" rel="noopener">ClipBar</a> ·
+        <a href="https://mustafasahin0.github.io/QuietBar/" target="_blank" rel="noopener">QuietBar</a> ·
+        <a href="https://mustafasahin0.github.io/RingBar/" target="_blank" rel="noopener">RingBar</a> ·
+        <a href="llms.txt">llms.txt</a>
+      </span>
     </footer>
   </div>
 
   <script>
-    const stage = document.getElementById('stage');
-    const badge = document.getElementById('badge');
-    const apps = [
-      { name: '1 · Chrome', sub: 'github.com/mustafasahin0/SplitBar' },
-      { name: '2 · Terminal', sub: 'make test -> 187 passed · 0.0% CPU' },
-      { name: '3 · Notes', sub: 'Double-click divider to equalize' },
-      { name: '4 · Finder', sub: '12.0 MB physical footprint' }
-    ];
-    let layout = '3main';
-    let r = [0.60, 0.50, 0.75];
-    const gap = 10;
+    (function () {
+      const clockEl = document.getElementById('demo-clock');
+      const updateClock = () => {
+        const d = new Date();
+        clockEl.textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
 
-    function snapVal(v) {
-      for (const s of [0.25, 1/3, 0.5, 2/3, 0.75]) {
-        if (Math.abs(v - s) <= 0.018) return { val: s, snapped: true };
-      }
-      return { val: v, snapped: false };
-    }
+      const stage = document.getElementById('stage');
+      const badge = document.getElementById('badge');
+      const barBtn = document.getElementById('bar-eq-btn');
+      const apps = [
+        { name: '1 · Chrome', sub: 'github.com/mustafasahin0/SplitBar' },
+        { name: '2 · Terminal', sub: 'make test -> 187 passed · 0.0% idle CPU' },
+        { name: '3 · Notes', sub: 'Double-click any divider to equalize' },
+        { name: '4 · Finder', sub: '12.0 MB physical footprint · 400 KB binary' }
+      ];
+      let layout = '3main';
+      let r = [0.60, 0.50, 0.75];
+      const gap = 10;
 
-    function render() {
-      const W = stage.clientWidth, H = stage.clientHeight, pad = 10;
-      const x0 = pad, y0 = pad, w = W - pad * 2, h = H - pad * 2;
-      stage.querySelectorAll('.pane,.divider').forEach(el => el.remove());
-
-      let panes = [], divs = [];
-      if (layout === '2cols') {
-        const lw = Math.round((w - gap) * r[0]), rw = w - gap - lw;
-        panes = [
-          { x: x0, y: y0, w: lw, h, pct: Math.round(r[0]*100) },
-          { x: x0 + lw + gap, y: y0, w: rw, h, pct: 100 - Math.round(r[0]*100) }
-        ];
-        divs = [{ axis: 'v', idx: 0, x: x0 + lw - 2, y: y0, w: gap + 4, h }];
-      } else if (layout === '3cols') {
-        const w1 = Math.round((w - 2*gap) * r[0]);
-        const w2 = Math.round((w - 2*gap) * (r[1] - r[0]));
-        const w3 = w - 2*gap - w1 - w2;
-        panes = [
-          { x: x0, y: y0, w: w1, h, pct: Math.round(r[0]*100) },
-          { x: x0 + w1 + gap, y: y0, w: w2, h, pct: Math.round((r[1]-r[0])*100) },
-          { x: x0 + w1 + gap + w2 + gap, y: y0, w: w3, h, pct: 100 - Math.round(r[1]*100) }
-        ];
-        divs = [
-          { axis: 'v', idx: 0, x: x0 + w1 - 2, y: y0, w: gap + 4, h },
-          { axis: 'v', idx: 1, x: x0 + w1 + gap + w2 - 2, y: y0, w: gap + 4, h }
-        ];
-      } else if (layout === '3main') {
-        const lw = Math.round((w - gap) * r[0]), rw = w - gap - lw;
-        const th = Math.round((h - gap) * r[1]), bh = h - gap - th;
-        panes = [
-          { x: x0, y: y0, w: lw, h, pct: Math.round(r[0]*100) },
-          { x: x0 + lw + gap, y: y0, w: rw, h: th, pct: Math.round((1-r[0])*r[1]*100) },
-          { x: x0 + lw + gap, y: y0 + th + gap, w: rw, h: bh, pct: Math.round((1-r[0])*(1-r[1])*100) }
-        ];
-        divs = [
-          { axis: 'v', idx: 0, x: x0 + lw - 2, y: y0, w: gap + 4, h },
-          { axis: 'h', idx: 1, x: x0 + lw + gap, y: y0 + th - 2, w: rw, h: gap + 4 }
-        ];
-      } else {
-        const lw = Math.round((w - gap) * r[0]), rw = w - gap - lw;
-        const th = Math.round((h - gap) * r[1]), bh = h - gap - th;
-        panes = [
-          { x: x0, y: y0, w: lw, h: th, pct: Math.round(r[0]*r[1]*100) },
-          { x: x0 + lw + gap, y: y0, w: rw, h: th, pct: Math.round((1-r[0])*r[1]*100) },
-          { x: x0, y: y0 + th + gap, w: lw, h: bh, pct: Math.round(r[0]*(1-r[1])*100) },
-          { x: x0 + lw + gap, y: y0 + th + gap, w: rw, h: bh, pct: Math.round((1-r[0])*(1-r[1])*100) }
-        ];
-        divs = [
-          { axis: 'v', idx: 0, x: x0 + lw - 2, y: y0, w: gap + 4, h },
-          { axis: 'h', idx: 1, x: x0, y: y0 + th - 2, w, h: gap + 4 }
-        ];
+      function snapVal(v) {
+        for (const s of [0.25, 1/3, 0.5, 2/3, 0.75]) {
+          if (Math.abs(v - s) <= 0.018) return { val: s, snapped: true };
+        }
+        return { val: v, snapped: false };
       }
 
-      panes.forEach((p, i) => {
-        const el = document.createElement('div');
-        el.className = 'pane';
-        el.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;`;
-        el.innerHTML = `
-          <div>
-            <div class="pane-top">
-              <span class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></span>
-              ${apps[i].name}
-            </div>
-            <div style="margin-top:8px;font-size:0.78rem;color:#8e95a3">${apps[i].sub}</div>
-          </div>
-          <div class="pane-pct">${p.pct}% area</div>`;
-        stage.appendChild(el);
-      });
+      function updateBarLabel() {
+        const p0 = Math.round(r[0] * 100);
+        if (layout === '3cols') {
+          const p1 = Math.round((r[1] - r[0]) * 100);
+          barBtn.textContent = `◫ ${p0}/${p1}/${100 - p0 - p1}`;
+        } else {
+          barBtn.textContent = `◫ ${p0}/${100 - p0}`;
+        }
+      }
 
-      divs.forEach(d => {
-        const el = document.createElement('div');
-        el.className = `divider ${d.axis}`;
-        el.style.cssText = `left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;`;
-        el.innerHTML = `<div class="grip"></div>`;
-        el.addEventListener('dblclick', () => { equalize(); });
-        el.addEventListener('pointerdown', ev => {
-          ev.preventDefault();
-          el.classList.add('dragging');
-          const move = m => {
-            const rect = stage.getBoundingClientRect();
-            const px = (m.clientX - rect.left - pad) / (rect.width - pad * 2);
-            const py = (m.clientY - rect.top - pad) / (rect.height - pad * 2);
-            let raw = (d.axis === 'v') ? px : py;
-            const sn = snapVal(raw);
-            let val = sn.val;
-            if (layout === '3cols') {
-              if (d.idx === 0) r[0] = Math.max(0.18, Math.min(r[1] - 0.18, val));
-              else r[1] = Math.max(r[0] + 0.18, Math.min(0.82, val));
-            } else {
-              r[d.idx] = Math.max(0.20, Math.min(0.80, val));
-            }
-            render();
-            const pctA = Math.round(r[d.idx] * 100);
-            badge.textContent = `${pctA}% │ ${100 - pctA}%`;
-            badge.classList.toggle('snapped', sn.snapped);
-            badge.style.display = 'block';
-            badge.style.left = Math.min(rect.width - 96, Math.max(12, m.clientX - rect.left + 14)) + 'px';
-            badge.style.top  = Math.min(rect.height - 34, Math.max(12, m.clientY - rect.top - 14)) + 'px';
-          };
-          const up = () => {
-            badge.style.display = 'none';
-            window.removeEventListener('pointermove', move);
-            window.removeEventListener('pointerup', up);
-          };
-          window.addEventListener('pointermove', move);
-          window.addEventListener('pointerup', up);
+      function render() {
+        const W = stage.clientWidth, H = stage.clientHeight, pad = 10;
+        const x0 = pad, y0 = pad, w = W - pad * 2, h = H - pad * 2;
+        stage.querySelectorAll('.pane,.divider').forEach(el => el.remove());
+
+        let panes = [], divs = [];
+        if (layout === '2cols') {
+          const lw = Math.round((w - gap) * r[0]), rw = w - gap - lw;
+          panes = [
+            { x: x0, y: y0, w: lw, h, pct: Math.round(r[0]*100) },
+            { x: x0 + lw + gap, y: y0, w: rw, h, pct: 100 - Math.round(r[0]*100) }
+          ];
+          divs = [{ axis: 'v', idx: 0, x: x0 + lw - 2, y: y0, w: gap + 4, h }];
+        } else if (layout === '3cols') {
+          const w1 = Math.round((w - 2*gap) * r[0]);
+          const w2 = Math.round((w - 2*gap) * (r[1] - r[0]));
+          const w3 = w - 2*gap - w1 - w2;
+          panes = [
+            { x: x0, y: y0, w: w1, h, pct: Math.round(r[0]*100) },
+            { x: x0 + w1 + gap, y: y0, w: w2, h, pct: Math.round((r[1]-r[0])*100) },
+            { x: x0 + w1 + gap + w2 + gap, y: y0, w: w3, h, pct: 100 - Math.round(r[1]*100) }
+          ];
+          divs = [
+            { axis: 'v', idx: 0, x: x0 + w1 - 2, y: y0, w: gap + 4, h },
+            { axis: 'v', idx: 1, x: x0 + w1 + gap + w2 - 2, y: y0, w: gap + 4, h }
+          ];
+        } else if (layout === '3main') {
+          const lw = Math.round((w - gap) * r[0]), rw = w - gap - lw;
+          const th = Math.round((h - gap) * r[1]), bh = h - gap - th;
+          panes = [
+            { x: x0, y: y0, w: lw, h, pct: Math.round(r[0]*100) },
+            { x: x0 + lw + gap, y: y0, w: rw, h: th, pct: Math.round((1-r[0])*r[1]*100) },
+            { x: x0 + lw + gap, y: y0 + th + gap, w: rw, h: bh, pct: Math.round((1-r[0])*(1-r[1])*100) }
+          ];
+          divs = [
+            { axis: 'v', idx: 0, x: x0 + lw - 2, y: y0, w: gap + 4, h },
+            { axis: 'h', idx: 1, x: x0 + lw + gap, y: y0 + th - 2, w: rw, h: gap + 4 }
+          ];
+        } else {
+          const lw = Math.round((w - gap) * r[0]), rw = w - gap - lw;
+          const th = Math.round((h - gap) * r[1]), bh = h - gap - th;
+          panes = [
+            { x: x0, y: y0, w: lw, h: th, pct: Math.round(r[0]*r[1]*100) },
+            { x: x0 + lw + gap, y: y0, w: rw, h: th, pct: Math.round((1-r[0])*r[1]*100) },
+            { x: x0, y: y0 + th + gap, w: lw, h: bh, pct: Math.round(r[0]*(1-r[1])*100) },
+            { x: x0 + lw + gap, y: y0 + th + gap, w: rw, h: bh, pct: Math.round((1-r[0])*(1-r[1])*100) }
+          ];
+          divs = [
+            { axis: 'v', idx: 0, x: x0 + lw - 2, y: y0, w: gap + 4, h },
+            { axis: 'h', idx: 1, x: x0, y: y0 + th - 2, w, h: gap + 4 }
+          ];
+        }
+
+        panes.forEach((p, i) => {
+          const el = document.createElement('div');
+          el.className = 'pane';
+          el.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;`;
+          el.innerHTML =
+            `<div><div class="pane-top"><span class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></span>${apps[i].name}</div>` +
+            `<div class="pane-sub">${apps[i].sub}</div></div><div class="pane-pct">${p.pct}% area</div>`;
+          stage.appendChild(el);
         });
-        stage.appendChild(el);
-      });
-    }
 
-    function equalize() {
-      if (layout === '3cols') r = [1/3, 2/3, 0.75];
-      else r = [0.5, 0.5, 0.5];
+        divs.forEach(d => {
+          const el = document.createElement('div');
+          el.className = `divider ${d.axis}`;
+          el.style.cssText = `left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;`;
+          el.innerHTML = '<div class="grip"></div>';
+          el.addEventListener('dblclick', () => equalize());
+          el.addEventListener('pointerdown', ev => {
+            ev.preventDefault();
+            el.classList.add('dragging');
+            const move = m => {
+              const rect = stage.getBoundingClientRect();
+              const px = (m.clientX - rect.left - pad) / (rect.width - pad * 2);
+              const py = (m.clientY - rect.top - pad) / (rect.height - pad * 2);
+              const sn = snapVal(d.axis === 'v' ? px : py);
+              const val = sn.val;
+              if (layout === '3cols') {
+                if (d.idx === 0) r[0] = Math.max(0.18, Math.min(r[1] - 0.18, val));
+                else r[1] = Math.max(r[0] + 0.18, Math.min(0.82, val));
+              } else {
+                r[d.idx] = Math.max(0.20, Math.min(0.80, val));
+              }
+              render();
+              const pctA = Math.round(r[d.idx] * 100);
+              badge.textContent = `${pctA}% │ ${100 - pctA}%`;
+              badge.classList.toggle('snapped', sn.snapped);
+              badge.style.display = 'block';
+              badge.style.left = Math.min(rect.width - 96, Math.max(12, m.clientX - rect.left + 14)) + 'px';
+              badge.style.top  = Math.min(rect.height - 34, Math.max(12, m.clientY - rect.top - 14)) + 'px';
+            };
+            const up = () => {
+              badge.style.display = 'none';
+              window.removeEventListener('pointermove', move);
+              window.removeEventListener('pointerup', up);
+            };
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', up);
+          });
+          stage.appendChild(el);
+        });
+        updateBarLabel();
+      }
+
+      function equalize() {
+        r = (layout === '3cols') ? [1/3, 2/3, 0.75] : [0.5, 0.5, 0.5];
+        render();
+      }
+
+      document.querySelectorAll('#layoutBtns .demo-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#layoutBtns .demo-pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          layout = btn.dataset.layout;
+          equalize();
+        });
+      });
+      document.getElementById('eqBtn').addEventListener('click', equalize);
+      barBtn.addEventListener('click', equalize);
+      window.addEventListener('resize', render);
       render();
-    }
-
-    document.querySelectorAll('#layoutBtns .seg').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#layoutBtns .seg').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        layout = btn.dataset.layout;
-        equalize();
-      });
-    });
-    document.getElementById('eqBtn').addEventListener('click', equalize);
-    window.addEventListener('resize', render);
-    render();
+    })();
   </script>
 </body>
 </html>
